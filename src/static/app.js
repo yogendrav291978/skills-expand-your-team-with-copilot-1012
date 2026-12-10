@@ -37,7 +37,8 @@ document.addEventListener("DOMContentLoaded", () => {
   // State for activities and filters
   let allActivities = {};
   let currentFilter = "all";
-  let searchQuery = "";
+  let searchQuery = new URLSearchParams(window.location.search).get("activity") || "";
+  searchInput.value = searchQuery;
   let currentDay = "";
   let currentTimeRange = "";
 
@@ -569,7 +570,46 @@ document.addEventListener("DOMContentLoaded", () => {
         `
         }
       </div>
+      <div class="activity-share" role="group">
+        <span>Share:</span>
+      </div>
     `;
+
+    const shareUrl = new URL(window.location.pathname, window.location.origin);
+    shareUrl.searchParams.set("activity", name);
+    const shareText = `Check out ${name} at Mergington High School!`;
+    const shareTargets = [
+      {
+        label: "WhatsApp",
+        url: `https://wa.me/?${new URLSearchParams({
+          text: `${shareText} ${shareUrl.href}`,
+        })}`,
+      },
+      {
+        label: "Facebook",
+        url: `https://www.facebook.com/sharer/sharer.php?${new URLSearchParams({
+          u: shareUrl.href,
+        })}`,
+      },
+      {
+        label: "X",
+        url: `https://twitter.com/intent/tweet?${new URLSearchParams({
+          text: shareText,
+          url: shareUrl.href,
+        })}`,
+      },
+    ];
+    const shareGroup = activityCard.querySelector(".activity-share");
+    shareGroup.setAttribute("aria-label", `Share ${name}`);
+    shareTargets.forEach(({ label, url }) => {
+      const link = document.createElement("a");
+      link.href = url;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      link.textContent = label;
+      link.setAttribute("aria-label", `Share ${name} on ${label}`);
+      shareGroup.appendChild(link);
+    });
 
     // Add click handlers for delete buttons
     const deleteButtons = activityCard.querySelectorAll(".delete-participant");

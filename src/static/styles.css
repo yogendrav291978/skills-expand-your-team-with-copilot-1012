@@ -190,6 +190,28 @@ section h3 {
   justify-content: center;
 }
 
+.activity-share {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-top: 10px;
+}
+
+.activity-share a {
+  color: var(--primary);
+  border: 1px solid var(--border);
+  border-radius: 15px;
+  padding: 4px 8px;
+  text-decoration: none;
+}
+
+.activity-share a:hover,
+.activity-share a:focus-visible {
+  background-color: var(--primary);
+  color: var(--primary-text);
+}
+
 /* Activity Tag */
 .activity-tag {
   position: absolute;
