@@ -39,7 +39,7 @@ def init_database():
 # Initial database if empty
 initial_activities = {
     "Manga Maniacs": {
-        "description": "Explore the fantastic stories of the most interesting characters from Japanese Manga (graphic novels).",
+        "description": "Join us for epic adventures, unforgettable heroes, and imaginative worlds from Japanese manga. Bring your favorite graphic novels and discover your next obsession!",
         "schedule": "Tuesdays, 7:00 PM",
         "schedule_details": {
             "days": ["Tuesday"],
